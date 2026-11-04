@@ -26,6 +26,7 @@ import { UserStatisticComponent } from '../ui/components/user-statistic/user-sta
 import { SpinnerComponent } from '../ui/components/spinner/spinner.component';
 import { FeatureComponent } from './feature.component';
 import { UserPhoto } from '../shared/app.interfaces';
+import { ConnectivityService } from '../services/connectivity.service';
 
 @Component({
   selector: 'app-user-statistic',
@@ -72,6 +73,7 @@ describe('FeatureComponent', () => {
   let alertServiceSpy: jasmine.SpyObj<AlertService>;
   let clipboardServiceSpy: jasmine.SpyObj<ClipboardService>;
   let offlineChangedSubject: BehaviorSubject<boolean>;
+  let connectivityServiceSpy: jasmine.SpyObj<ConnectivityService>;
 
   beforeEach(async () => {
     offlineChangedSubject = new BehaviorSubject<boolean>(false);
@@ -80,11 +82,13 @@ describe('FeatureComponent', () => {
       ['showOrHideIonTabBar', 'openPhotoInfoModal'],
       {
         backButtonClicked$: of(true),
-        offlineChanged$: offlineChangedSubject.asObservable(),
-        offlineChangedSub: offlineChangedSubject,
         isOffline: false,
       },
     );
+    connectivityServiceSpy = jasmine.createSpyObj('ConnectivityService', [], {
+      offlineChanged$: offlineChangedSubject.asObservable(),
+      isOffline: false,
+    });
     modalControllerSpy = jasmine.createSpyObj('ModalController', ['dismiss']);
     firestoreUtilsServiceSpy = jasmine.createSpyObj(
       'FirebaseFirestoreUtilsService',
@@ -173,6 +177,7 @@ describe('FeatureComponent', () => {
         { provide: WorkflowService, useValue: workflowServiceSpy },
         { provide: AlertService, useValue: alertServiceSpy },
         { provide: ClipboardService, useValue: clipboardServiceSpy },
+        { provide: ConnectivityService, useValue: connectivityServiceSpy },
       ],
     })
       .overrideComponent(FeatureComponent, {
@@ -431,7 +436,7 @@ describe('FeatureComponent', () => {
       });
 
       it('should skip buildVisionOcrRequestFromPhoto while offline', async () => {
-        Object.defineProperty(utilsServiceSpy, 'isOffline', {
+        Object.defineProperty(connectivityServiceSpy, 'isOffline', {
           value: true,
           configurable: true,
         });
@@ -532,7 +537,7 @@ describe('FeatureComponent', () => {
       });
 
       it('should skip camera call while offline', async () => {
-        Object.defineProperty(utilsServiceSpy, 'isOffline', {
+        Object.defineProperty(connectivityServiceSpy, 'isOffline', {
           value: true,
           configurable: true,
         });
@@ -583,7 +588,7 @@ describe('FeatureComponent', () => {
       });
 
       it('should skip gallery call while offline', async () => {
-        Object.defineProperty(utilsServiceSpy, 'isOffline', {
+        Object.defineProperty(connectivityServiceSpy, 'isOffline', {
           value: true,
           configurable: true,
         });
@@ -1358,6 +1363,7 @@ describe('FeatureComponent', () => {
         it('should subscribe to photo and connectivity related streams', () => {
           const photoStorageServiceSpyObj = photoStorageServiceSpy as any;
           const utilsServiceSpyObj = utilsServiceSpy as any;
+          const connectivityServiceSpyObj = connectivityServiceSpy as any;
 
           const subscribeSpyPhotos = spyOn(
             photoStorageServiceSpyObj.photos$,
@@ -1368,7 +1374,7 @@ describe('FeatureComponent', () => {
             'subscribe',
           ).and.callThrough();
           const subscribeSpyOfflineChanged = spyOn(
-            utilsServiceSpyObj.offlineChanged$,
+            connectivityServiceSpyObj.offlineChanged$,
             'subscribe',
           ).and.callThrough();
 

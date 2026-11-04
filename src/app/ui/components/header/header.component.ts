@@ -11,10 +11,11 @@ import { NgIf, AsyncPipe } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 
-import { LogoType, Tab, WorkflowStep } from './../../../shared/enums';
+import { LogoType, Tab, WorkflowStep } from '@app/shared/enums';
 import { UtilsService } from '@app/services/utils.service';
 import { LogoComponent } from '../logo/logo.component';
-import { WorkflowService } from 'src/app/services/workflow-service';
+import { WorkflowService } from '@app/services/workflow-service';
+import { ConnectivityService } from '@app/services/connectivity.service';
 
 @Component({
   selector: 'app-header',
@@ -37,6 +38,7 @@ import { WorkflowService } from 'src/app/services/workflow-service';
 export class HeaderComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   readonly utilsService = inject(UtilsService);
+  readonly connectivityService = inject(ConnectivityService);
   private readonly workflowService = inject(WorkflowService);
 
   @Input() currentTab!: Tab;
@@ -82,9 +84,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
    */
   ngOnInit() {
     this.subscriptions.push(
-      this.utilsService.workflowChanged$.subscribe((workflowStep: WorkflowStep) => {
-        this.showBackButton = this.workflowService.showBackButton(workflowStep);
-      }),
+      this.utilsService.workflowChanged$.subscribe(
+        (workflowStep: WorkflowStep) => {
+          this.showBackButton =
+            this.workflowService.showBackButton(workflowStep);
+        },
+      ),
     );
   }
 
@@ -120,7 +125,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
       this.utilsService.logoClickedSub.next(true);
     }, 500);
   }
-  
+
   /**
    * Opens the help modal.
    */

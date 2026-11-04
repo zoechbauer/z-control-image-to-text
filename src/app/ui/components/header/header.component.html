@@ -26,13 +26,13 @@
             : ("HEADER.CURRENT_PAGE.MAIN_LONG" | translate)
         }}
       </div>
-      <div *ngIf="utilsService.offlineChanged$ | async" class="is-offline">
+      <div *ngIf="connectivityService.offlineChanged$ | async" class="is-offline">
         {{ "HEADER.NETWORK_OFFLINE" | translate }}
       </div>
     </ion-title>
     <ion-title *ngIf="onSettingsTab">
       <div>{{ "SETTINGS.TITLE" | translate }}</div>
-      <div *ngIf="utilsService.offlineChanged$ | async" class="is-offline">
+      <div *ngIf="connectivityService.offlineChanged$ | async" class="is-offline">
         {{ "HEADER.NETWORK_OFFLINE" | translate }}
       </div>
     </ion-title>

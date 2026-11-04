@@ -16,6 +16,7 @@ This app was created with the **z-control IONIC Setup** app (https://github.com/
 - **Shared monthly quota**: Free tier with 1,000 requests for text recognition per month shared across all users, and 50 requests per user per month
 - **Tab-based navigation**: Clean, intuitive UI with separate tabs for main feature and settings (Text Recognition)
 - **Step-by-step workflow**: Guided process from image selection to text extraction, sharing, and history management
+- **Offline indicator**: Shows when the app is offline and unable to access the OCR service
 - **Built-in help**: Help page for step-by-step instructions and FAQs
 - **Structure for Settings**: Dedicated settings tab with accordions for configuration, Feedback, Change-log, Privacy Policy, and support
 
@@ -23,11 +24,13 @@ Download now for free and use it to create your own Ionic apps!
 
 ## Download & Online Access
 
-- **Web App:**  
-  [Run the app online (Firebase Hosting)](https://z-control-image-to-text.web.app/)
+### Web Application
 
-- **Native Mobile App on Android devices:**
-  [Get the app on Google Play Store](https://play.google.com/store/apps/details?id=at.zcontrol.zoe.image_to_text) — currently available through closed testing.
+[Run the app online (Firebase Hosting)](https://z-control-image-to-text.web.app/)
+
+### Native Mobile App on Android devices
+
+[Get the app on Google Play Store](https://play.google.com/store/apps/details?id=at.zcontrol.zoe.image_to_text) — currently available through closed testing.
 
 ---
 

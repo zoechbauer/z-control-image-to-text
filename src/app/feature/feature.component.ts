@@ -38,6 +38,7 @@ import { ClipboardService } from '../services/clipboard.service';
 import { AppConstants } from '../shared/app.constants';
 import { Capacitor } from '@capacitor/core';
 import { Subscription } from 'rxjs';
+import { ConnectivityService } from '../services/connectivity.service';
 
 @Component({
   selector: 'app-feature',
@@ -67,6 +68,7 @@ export class FeatureComponent implements OnInit, OnDestroy {
   readonly photoService = inject(PhotoService);
   readonly photoStorageService = inject(PhotoStorageService);
   readonly utilsService = inject(UtilsService);
+  readonly connectivityService = inject(ConnectivityService);
   private readonly toastService = inject(ToastService);
   private readonly firestoreUtilsService = inject(
     FirebaseFirestoreUtilsService,
@@ -152,7 +154,7 @@ export class FeatureComponent implements OnInit, OnDestroy {
           );
         }
       }),
-      this.utilsService.offlineChanged$.subscribe((isOffline) => {
+      this.connectivityService.offlineChanged$.subscribe((isOffline) => {
         if (!isOffline && this.isLoading) {
           this.isLoading = false;
         }
@@ -187,7 +189,7 @@ export class FeatureComponent implements OnInit, OnDestroy {
    * update the selected photo and workflow step accordingly.
    */
   async makePhoto() {
-    if (this.utilsService.isOffline) {
+    if (this.connectivityService.isOffline) {
       return;
     }
 
@@ -213,7 +215,7 @@ export class FeatureComponent implements OnInit, OnDestroy {
    * update the selected photo and workflow step accordingly.
    */
   async selectPhotoFromGallery() {
-    if (this.utilsService.isOffline) {
+    if (this.connectivityService.isOffline) {
       return;
     }
 
@@ -284,7 +286,7 @@ export class FeatureComponent implements OnInit, OnDestroy {
    * @returns A promise that resolves when the text extraction is complete.
    */
   async extractTextFromPhoto() {
-    if (this.utilsService.isOffline) {
+    if (this.connectivityService.isOffline) {
       return;
     }
 

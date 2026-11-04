@@ -28,7 +28,7 @@ This project uses a simplified major.minor versioning scheme:
 
 - Added documentation for the offline connectivity handling flow, including the global connectivity listener, HTTP fallback handling, persistent header state, native platform connectivity behavior, and debounce strategy used to keep the app status reliable while offline.
 - Updated documentation mobile problem fixed guide to include steps for resolving Android device connectivity issues with the local development server.
-- Updated unit tests; test suite contains **818 specs with 99.5% statement coverage**.
+- Updated unit tests; test suite contains **819 specs with 99.7% statement coverage**.
 
 ## [1.7] – 2026-10-26
 

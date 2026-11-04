@@ -7,12 +7,14 @@ import { UtilsService } from '@app/services/utils.service';
 import { Tab, WorkflowStep } from '@app/shared/enums';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { createTranslateServiceMock } from '@testing/translate-service.mock';
+import { ConnectivityService } from '@app/services/connectivity.service';
 
 describe('HeaderComponent', () => {
   let component: HeaderComponent;
   let fixture: ComponentFixture<HeaderComponent>;
   let utilsService: UtilsService;
-  
+  let connectionServiceSpy: jasmine.SpyObj<ConnectivityService>;
+
   const modalControllerSpy = jasmine.createSpyObj('ModalController', [
     'create',
   ]);
@@ -39,6 +41,9 @@ describe('HeaderComponent', () => {
     backButtonClickedSub,
     backButtonClicked$: backButtonClickedSub.asObservable(),
   };
+  connectionServiceSpy = jasmine.createSpyObj('ConnectivityService', [], {
+    offlineChanged$: offlineChangedSub.asObservable(),
+  });
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -48,6 +53,7 @@ describe('HeaderComponent', () => {
         { provide: TranslateService, useValue: createTranslateServiceMock() },
         { provide: ModalController, useValue: modalControllerSpy },
         { provide: UtilsService, useValue: utilsServiceMock },
+        { provide: ConnectivityService, useValue: connectionServiceSpy },
       ],
     }).compileComponents();
 
@@ -138,7 +144,7 @@ describe('HeaderComponent', () => {
   it('should emit backButtonClicked$ when the back button is clicked', () => {
     const spy = spyOn(utilsService.backButtonClickedSub, 'next');
     component.goBack(new Event('click'));
-    
+
     expect(spy).toHaveBeenCalledWith(true);
   });
 

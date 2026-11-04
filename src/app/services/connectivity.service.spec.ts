@@ -2,28 +2,26 @@ import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { Capacitor } from '@capacitor/core';
 
 import { ConnectivityService } from './connectivity.service';
-import { UtilsService } from './utils.service';
 
 describe('ConnectivityService', () => {
   let service: ConnectivityService;
-  let utilsServiceSpy: jasmine.SpyObj<UtilsService>;
   let onlineState = true;
+  let setOfflineStateSpy: jasmine.Spy;
 
   beforeEach(() => {
-    utilsServiceSpy = jasmine.createSpyObj('UtilsService', ['setOfflineState']);
-
-    spyOnProperty(window.navigator, 'onLine', 'get').and.callFake(
+      spyOnProperty(window.navigator, 'onLine', 'get').and.callFake(
       () => onlineState,
     );
 
     TestBed.configureTestingModule({
       providers: [
         ConnectivityService,
-        { provide: UtilsService, useValue: utilsServiceSpy },
       ],
     });
 
     service = TestBed.inject(ConnectivityService);
+
+    setOfflineStateSpy = spyOn(service, 'setOfflineState').and.callThrough();
   });
 
   afterEach(() => {
@@ -37,7 +35,7 @@ describe('ConnectivityService', () => {
     window.dispatchEvent(new Event('offline'));
     tick(600);
 
-    expect(utilsServiceSpy.setOfflineState).toHaveBeenCalledWith(true);
+    expect(setOfflineStateSpy).toHaveBeenCalledWith(true);
   }));
 
   it('should emit online state when online event occurs', fakeAsync(() => {
@@ -47,12 +45,12 @@ describe('ConnectivityService', () => {
     window.dispatchEvent(new Event('online'));
     tick(600);
 
-    expect(utilsServiceSpy.setOfflineState).toHaveBeenCalledWith(false);
+    expect(setOfflineStateSpy).toHaveBeenCalledWith(false);
   }));
 
   it('should set offline state on request network error notification', () => {
     service.notifyRequestNetworkError();
-    expect(utilsServiceSpy.setOfflineState).toHaveBeenCalledWith(true);
+    expect(setOfflineStateSpy).toHaveBeenCalledWith(true);
   });
 
   it('should return without subscribing when already subscribed', () => {
@@ -95,10 +93,10 @@ describe('ConnectivityService', () => {
       'networkStatusChange',
       jasmine.any(Function),
     );
-    expect(utilsServiceSpy.setOfflineState).toHaveBeenCalledWith(true);
+    expect(setOfflineStateSpy).toHaveBeenCalledWith(true);
 
     statusChangeHandler?.({ connected: true, connectionType: 'wifi' });
-    expect(utilsServiceSpy.setOfflineState).toHaveBeenCalledWith(false);
+    expect(setOfflineStateSpy).toHaveBeenCalledWith(false);
   }));
 
   it('should set offline state if networkPlugin is missing on mobile', () => {
@@ -110,6 +108,14 @@ describe('ConnectivityService', () => {
     onlineState = false;
     service.startMonitoring();
     
-    expect(utilsServiceSpy.setOfflineState).toHaveBeenCalledWith(true);
+    expect(setOfflineStateSpy).toHaveBeenCalledWith(true);
+  });
+
+  it('should get the current offline state', () => {
+    service.setOfflineState(true);
+    expect(service.isOffline).toBe(true);
+    
+    service.setOfflineState(false);
+    expect(service.isOffline).toBe(false);
   });
 });
