@@ -76,7 +76,7 @@ export class MainPage implements OnInit, OnDestroy {
     this.subscriptions.push(
       this.localStorage.selectedLanguage$.subscribe((lang) => {
         this.translate.use(lang);
-        this.translate.setDefaultLang(lang);
+        this.translate.setFallbackLang(lang);
       }),
     );
   }

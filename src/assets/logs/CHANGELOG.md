@@ -16,6 +16,29 @@ This project uses a simplified major.minor versioning scheme:
 - Compress photos before saving to reduce storage usage.
 - Migrate camera usage to the new adapter service.
 
+## [1.9] – 2026-12-04
+
+### 🚀 Improvements
+
+- Moved Back controls for settings accordions and the privacy policy into the shared header for consistent navigation and improved accessibility.
+- Improved wording on the language selection notes in the language accordion component.
+- Improved small-device and orientation detection with stable viewport height and keyboard-state handling, including while the on-screen keyboard is open.
+- Simplified the main-page guidance to make text extraction and history access easier to understand.
+
+### 🐛 Fixes
+
+- Fixed header spacing on native Android layouts so small screens no longer hide the header behind the system status bar.
+
+### 🔧 Internal
+
+- Refined the feedback accordion and removed the legacy footer implementation.
+- Removed unnecessary `!important` declarations across the stylesheets for clearer, more maintainable CSS.
+- Migrated deprecated Ionic components to standalone imports for better modularity and maintainability.
+- Enabled SonarLint Connected Mode for the project to improve SonarCloud code-quality integration.
+- Added reusable `WindowMockUtils` for consistent window-related unit-test setup.
+- Refined the ESLint configuration and shortened overly long unit-test titles.
+- Updated the unit tests; the suite now contains **838 specs with 99.7% statement coverage**.
+
 ## [1.8] – 2026-10-30
 
 ### 🚀 Improvements
@@ -89,7 +112,7 @@ This project uses a simplified major.minor versioning scheme:
 - Moved workflow functions into the `WorkflowService` to centralize workflow logic and improve maintainability.
 - Updated unit tests with minimal changes to keep the tests running. The tests will be refactored later to better reflect the new workflow logic and improve test coverage.
 - Added maxFreeFeatureCharsPerMonthForUser to AppConstants which is used in translation strings to display the monthly quota for each user. The value is read from the environment variable.
-- hardcoded App name in translation strings replaced with environment.app.name to allow for easier app name changes in the future.
+- Replaced the hardcoded app name in translation strings with `environment.app.name`, making future app-name changes easier.
 
 ## [1.4] – 2026-08-03
 

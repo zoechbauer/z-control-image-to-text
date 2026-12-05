@@ -1,8 +1,11 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { NgIf } from '@angular/common';
+import {
+  IonAccordionGroup,
+  IonContent,
+} from '@ionic/angular/standalone';
 import { Subscription } from 'rxjs';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-import { IonContent, IonicModule } from '@ionic/angular';
-import { NgIf } from '@angular/common';
 
 import { environment } from '@env/environment';
 import { LogoType, Tab } from '../shared/enums';
@@ -39,7 +42,8 @@ type AccordionValue = (typeof ACCORDION_VALUES)[number];
   templateUrl: './settings.page.html',
   imports: [
     NgIf,
-    IonicModule,
+    IonAccordionGroup,
+    IonContent,
     TranslatePipe,
     HeaderComponent,
     LanguageAccordionComponent,
@@ -56,7 +60,9 @@ export class SettingsPage implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   readonly localStorage = inject(LocalStorageService);
   readonly utilsService = inject(UtilsService);
-  private readonly firestoreUtilsService = inject(FirebaseFirestoreUtilsService);
+  private readonly firestoreUtilsService = inject(
+    FirebaseFirestoreUtilsService,
+  );
 
   private readonly validAccordionValues = new Set<AccordionValue>(
     ACCORDION_VALUES,
@@ -97,9 +103,9 @@ export class SettingsPage implements OnInit, OnDestroy {
     return this.utilsService.isNative;
   }
 
-/**
- * Lifecycle hook that is called after the component has been initialized.
- */
+  /**
+   * Lifecycle hook that is called after the component has been initialized.
+   */
   ngOnInit() {
     this.isLoading = true;
     this.showAllAccordions = true;
@@ -110,14 +116,17 @@ export class SettingsPage implements OnInit, OnDestroy {
 
   private setupSubscriptions() {
     this.subscriptions.push(
-      this.localStorage.selectedLanguage$.subscribe(lang => {
+      this.localStorage.selectedLanguage$.subscribe((lang) => {
         this.translate.use(lang);
-        this.translate.setDefaultLang(lang);
+        this.translate.setFallbackLang(lang);
         this.selectedLanguage = lang;
         this.isLoading = false;
       }),
       this.utilsService.logoClicked$.subscribe(() => {
         this.openFeedbackAccordion();
+      }),
+      this.utilsService.backButtonClicked$.subscribe(() => {
+        this.showAllAccordionsAndHideBackButton();
       }),
     );
   }
@@ -148,7 +157,7 @@ export class SettingsPage implements OnInit, OnDestroy {
 
     // refresh statistic on open to update data on month change
     // we need to do this before setting the openAccordion value,
-    // because the accordion content gets destroyed on close and recreated on open - 
+    // because the accordion content gets destroyed on close and recreated on open -
     // so we need to update the data before that happens
     if (value === 'get-statistics') {
       this.firestoreUtilsService.requestStatisticsRefresh();
@@ -156,6 +165,8 @@ export class SettingsPage implements OnInit, OnDestroy {
 
     this.openAccordion = value;
     this.showAllAccordions = this.openAccordion == null;
+
+    this.utilsService.showBackButtonSub.next(!this.showAllAccordions);
   }
 
   /**
@@ -190,16 +201,17 @@ export class SettingsPage implements OnInit, OnDestroy {
     if (lang) {
       await this.localStorage.saveSelectedLanguage(lang);
       this.translate.use(lang);
-      this.translate.setDefaultLang(lang);
+      this.translate.setFallbackLang(lang);
     }
   }
 
   /**
-   * Expands all accordion sections.
+   * Shows all accordions and hides the back button.
    */
-  showAll() {
+  showAllAccordionsAndHideBackButton() {
     this.openAccordion = null;
     this.showAllAccordions = true;
+    this.utilsService.showBackButtonSub.next(false);
   }
 
   /**

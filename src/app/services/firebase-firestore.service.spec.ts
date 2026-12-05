@@ -1231,25 +1231,27 @@ describe('FirebaseFirestoreService', () => {
       expect(result).toEqual([users[1]]);
     });
 
-    const TEST_NAME =
-      'should include user from another creation month when cached feature usage exist for selected month';
-    it(TEST_NAME, async () => {
-      spyOn<any>(service, 'getDocs').and.resolveTo(
-        createSnapshotMock(users) as any,
-      );
+    it(
+      'should include user from another creation month ' +
+        'when cached feature usage exist for selected month',
+      async () => {
+        spyOn<any>(service, 'getDocs').and.resolveTo(
+          createSnapshotMock(users) as any,
+        );
 
-      (service as any).cachedFeatureUsage.set('2026-03', [
-        {
-          userId: 'uid2',
-          consumedFeatureCharCount: 10,
-          lastFeatureUsageDate: new Date('2026-03-10T00:00:00.000Z'),
-        },
-      ]);
+        (service as any).cachedFeatureUsage.set('2026-03', [
+          {
+            userId: 'uid2',
+            consumedFeatureCharCount: 10,
+            lastFeatureUsageDate: new Date('2026-03-10T00:00:00.000Z'),
+          },
+        ]);
 
-      const result = await service.getUsers('2026-03');
+        const result = await service.getUsers('2026-03');
 
-      expect(result).toEqual([users[0], users[1]]);
-    });
+        expect(result).toEqual([users[0], users[1]]);
+      },
+    );
 
     it('should not include user from another month when cached consumedFeatureCharCount is zero', async () => {
       spyOn<any>(service, 'getDocs').and.resolveTo(
@@ -1522,7 +1524,6 @@ describe('FirebaseFirestoreService', () => {
       expect(authWrapperMock.onAuthStateChanged).toHaveBeenCalled();
       expect(unsubSpy).toHaveBeenCalled();
     });
-
   });
 
   describe('wrapper coverage via public methods', () => {
@@ -1575,23 +1576,25 @@ describe('FirebaseFirestoreService', () => {
     });
 
     describe('getCollection and getDocs', () => {
-      const TEST_NAME = 'should execute getCollection path directly in getAllUserFeatureUsageStatisticsForMonth ' +
-        'and handle failure';
-      it(TEST_NAME, async () => {
-        spyOn(console, 'error');
-        spyOn(utilsServiceMock, 'getCurrentMonth').and.returnValue('2026-03');
+      it(
+        'should execute getCollection path directly in getAllUserFeatureUsageStatisticsForMonth ' +
+          'and handle failure',
+        async () => {
+          spyOn(console, 'error');
+          spyOn(utilsServiceMock, 'getCurrentMonth').and.returnValue('2026-03');
 
-        // month !== currentMonth to avoid cache shortcut
-        const result = await (
-          service as any
-        ).getAllUserFeatureUsageStatisticsForMonth('2026-02');
+          // month !== currentMonth to avoid cache shortcut
+          const result = await (
+            service as any
+          ).getAllUserFeatureUsageStatisticsForMonth('2026-02');
 
-        expect(result).toEqual([]);
-        expect(console.error).toHaveBeenCalledWith(
-          'Error fetching feature usage statistics for all user and month 2026-02:',
-          jasmine.anything(),
-        );
-      });
+          expect(result).toEqual([]);
+          expect(console.error).toHaveBeenCalledWith(
+            'Error fetching feature usage statistics for all user and month 2026-02:',
+            jasmine.anything(),
+          );
+        },
+      );
 
       it('should execute getDocs path in getAllUserFeatureUsageStatisticsForMonth and handle failure', async () => {
         spyOn(console, 'error');

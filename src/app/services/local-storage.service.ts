@@ -58,6 +58,9 @@ export class LocalStorageService {
    */
   statisticsSelectedMonth$ = this.statisticsSelectedMonthSubject.asObservable();
 
+  /**
+   * Initializes the storage by creating it if it doesn't exist.
+   */
   private async initStorage() {
     await this.storage.create();
   }
@@ -86,7 +89,7 @@ export class LocalStorageService {
     translate: import('@ngx-translate/core').TranslateService,
   ): void {
     try {
-      translate.setDefaultLang('en');
+      translate.setFallbackLang('en');
       translate.use('en');
     } catch (fallbackError) {
       console.error('Critical: Even defaults failed:', fallbackError);

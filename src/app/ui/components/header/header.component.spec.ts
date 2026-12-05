@@ -21,6 +21,7 @@ describe('HeaderComponent', () => {
   const logoClickedSub = new Subject<boolean>();
   const workflowChangedSub = new Subject<WorkflowStep>();
   const backButtonClickedSub = new Subject<void>();
+  const showBackButtonSub = new BehaviorSubject<boolean>(false);
   const offlineChangedSub = new BehaviorSubject<boolean>(false);
   const _isSmallScreen = false;
   const utilsServiceMock = {
@@ -40,6 +41,8 @@ describe('HeaderComponent', () => {
     offlineChanged$: offlineChangedSub.asObservable(),
     backButtonClickedSub,
     backButtonClicked$: backButtonClickedSub.asObservable(),
+    showBackButtonSub,
+    showBackButton$: showBackButtonSub.asObservable(),
   };
   connectionServiceSpy = jasmine.createSpyObj('ConnectivityService', [], {
     offlineChanged$: offlineChangedSub.asObservable(),
@@ -155,5 +158,27 @@ describe('HeaderComponent', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('HEADER.NETWORK_OFFLINE');
+  });
+
+  it('should subscribe to showBackButton$ and update showBackButton accordingly', () => {
+    component.showBackButton = false;
+    showBackButtonSub.next(true);
+    fixture.detectChanges();
+    expect(component.showBackButton).toBeTrue();
+
+    showBackButtonSub.next(false);
+    fixture.detectChanges();
+    expect(component.showBackButton).toBeFalse();
+  });
+
+  it('should unsubscribe from all subscriptions on destroy', () => {
+    const subscription1 = jasmine.createSpyObj('Subscription', ['unsubscribe']);
+    const subscription2 = jasmine.createSpyObj('Subscription', ['unsubscribe']);
+    (component as any).subscriptions = [subscription1, subscription2];
+
+    (component as any).ngOnDestroy();
+
+    expect(subscription1.unsubscribe).toHaveBeenCalled();
+    expect(subscription2.unsubscribe).toHaveBeenCalled();
   });
 });

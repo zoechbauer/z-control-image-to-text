@@ -41,6 +41,7 @@
       "COPY_TEXT_STATISTICS": "Text Statistics"
     }
   },
+
   "------ header page": "-------",
   "HEADER": {
     "CURRENT_PAGE": {
@@ -57,13 +58,7 @@
       "GO_BACK": "Go Back"
     }
   },
-  "------ footer page": "-------",
-  "FOOTER": {
-    "COUNTRY": "Austria",
-    "TOOLTIP": {
-      "CONTACT_SUPPORT": "Contact z-control support via email"
-    }
-  },
+
   "------ tabs page": "-------",
   "TABS": {
     "MAIN": "Text Recognition",
@@ -80,9 +75,9 @@
     "CARD": {
       "TITLE": "Extract Text from Image",
       "TITLE-HISTORY": "Manage History",
-      "INFO": "Please choose whether to take a photo with the camera or select an image from the gallery. The text will then be extracted from the image and can be edited.",
-      "INFO-2": "You can perform {{limit}} image processing operations for free each month. You can see your current quota when you expand 'Monthly Quota'.",
-      "INFO-3": "You can always view, manage, and share the images that have already been processed and their information.",
+      "INFO": "Extract text from images or access your history.",
+      "INFO-2": "Your current quota of {{limit}} free image processing operations per month can be found under 'Monthly Quota' on this page.",
+      "INFO-3": "You can always view, manage, and share the images that have already been processed and their contents.",
       "LABEL": {
         "EXTRACTED_TEXT": "Extracted Text",
         "NO_EXTRACTED_TEXT": "No extracted text available.",
@@ -254,7 +249,13 @@
     },
     "FEEDBACK": {
       "ACCORDION": "Send feedback to z-control",
-      "SEPARATOR": "Feedback"
+      "SEPARATOR": "Feedback",
+      "Z-CONTROL-DESCRIPTION": "Innovative Open Source Solutions & Tools",
+      "ALWAYS_FREE": "Always Free",
+      "COUNTRY": "Austria",
+      "TOOLTIP": {
+        "CONTACT_SUPPORT": "Contact z-control support via email"
+      }
     },
     "PRIVACY": {
       "ACCORDION": "Privacy Policy",

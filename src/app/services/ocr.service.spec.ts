@@ -13,7 +13,7 @@ describe('OcrService', () => {
       'instant',
       'get',
       'use',
-      'setDefaultLang',
+      'setFallbackLang',
     ]);
     translateServiceSpy.instant.and.returnValue('SIMULATED_TRANSLATION');
 

@@ -44,7 +44,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   @Input() currentTab!: Tab;
   LogoType = LogoType;
   Tab = Tab;
-  showBackButton: boolean = false;
+  showBackButton = false;
   private readonly subscriptions: Subscription[] = [];
 
   /**
@@ -90,6 +90,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
             this.workflowService.showBackButton(workflowStep);
         },
       ),
+      this.utilsService.showBackButton$.subscribe((show) => {
+        this.showBackButton = show;
+      }),
     );
   }
 

@@ -6,7 +6,7 @@
   class="settings-content"
   [class.landscape]="!utilsService.isPortrait"
 >
-<h6 class="ion-text-center">{{ appName }}</h6>
+  <h6 class="ion-text-center">{{ appName }}</h6>
   <ion-accordion-group
     [value]="openAccordion"
     (ionValueChange)="onAccordionGroupChange($event, content)"
@@ -77,19 +77,6 @@
       [lang]="selectedLanguage"
       [appName]="appName"
     ></app-get-source-accordion>
-    } }
-    <!-- Button to show all accordions -->
-    <div class="ion-padding ion-text-center accordion-close-button">
-      <ion-button
-        (click)="showAll()"
-        (keydown.enter)="showAll()"
-        expand="block"
-        title="{{ 'SETTINGS.TOOLTIPS.CLOSE_ACCORDION' | translate }}"
-      >
-        <ion-icon slot="start" name="arrow-back-outline"></ion-icon>
-        {{ 'SETTINGS.BUTTON.CLOSE' | translate }}
-      </ion-button>
-    </div>
-    }
+    } } }
   </ion-accordion-group>
 </ion-content>

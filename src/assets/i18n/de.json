@@ -57,13 +57,7 @@
       "GO_BACK": "Zurück"
     }
   },
-  "------ footer page": "-------",
-  "FOOTER": {
-    "COUNTRY": "Österreich",
-    "TOOLTIP": {
-      "CONTACT_SUPPORT": "Kontaktieren Sie den Support von z-control per Mail"
-    }
-  },
+
   "------ tabs page": "-------",
   "TABS": {
     "MAIN": "Texterkennung",
@@ -80,9 +74,9 @@
     "CARD": {
       "TITLE": "Text aus Bild extrahieren",
       "TITLE-HISTORY": "Historie verwalten",
-      "INFO": "Bitte wählen Sie aus, ob Sie ein Bild mit Kamera aufnehmen oder ein Bild aus der Galerie auswählen möchten. Anschließend wird der Text aus dem Bild extrahiert und Sie können Informationen ergänzen oder bearbeiten.",
-      "INFO-2": "Sie können jedes Monat {{limit}} Bild-Verarbeitungen kostenlos durchführen. Sie sehen Ihr aktuelles Kontingent, wenn Sie 'Monatliches Kontingent' aufklappen.",
-      "INFO-3": "Sie können aber immer die bereits verarbeiteten Bilder und deren Informationen einsehen, verwalten und mit anderen teilen.",
+      "INFO": "Extrahieren Sie Texte aus Bildern oder greifen Sie auf Ihre Historie zu.",
+      "INFO-2": "Ihr aktuelles Guthaben von {{limit}} kostenlosen Bild-Verarbeitungen pro Monat finden Sie unter 'Monatliches Kontingent' auf dieser Seite.",
+      "INFO-3": "Bereits verarbeitete Bilder und deren Inhalte können Sie immer einsehen, verwalten und teilen.",
       "LABEL": {
         "EXTRACTED_TEXT": "Extrahierter Text",
         "NO_EXTRACTED_TEXT": "Kein extrahierter Text vorhanden.",
@@ -254,7 +248,13 @@
     },
     "FEEDBACK": {
       "ACCORDION": "Feedback an z-control senden",
-      "SEPARATOR": "Feedback"
+      "SEPARATOR": "Feedback",
+      "Z-CONTROL-DESCRIPTION": "Innovative Open Source Lösungen & Tools",
+      "ALWAYS_FREE": "Immer kostenlos",
+      "COUNTRY": "Österreich",
+      "TOOLTIP": {
+        "CONTACT_SUPPORT": "Kontaktieren Sie den Support von z-control per Mail"
+      }
     },
     "PRIVACY": {
       "ACCORDION": "Datenschutz-Bestimmungen",

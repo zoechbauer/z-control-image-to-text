@@ -3,5 +3,9 @@
     "@ionic/angular/common",
     "@ionic/angular/standalone"
   ],
-  "files.eol": "\n"
+  "files.eol": "\n",
+  "sonarlint.connectedMode.project": {
+    "connectionId": "zoechbauer",
+    "projectKey": "zoechbauer_z-control-image-to-text"
+  }
 }

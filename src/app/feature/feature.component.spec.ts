@@ -293,75 +293,81 @@ describe('FeatureComponent', () => {
         ).not.toHaveBeenCalled();
       });
 
-      const TEST_NAME =
+      it(
         'should show contingent exceeded toast and clear isLoading ' +
-        'if secureRecognize throws an error which contains contingent';
-      it(TEST_NAME, async () => {
-        component.isLoading = true;
-        imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto.and.returnValue(
-          Promise.resolve({
-            requests: [
-              {
-                image: { content: 'compressedBase64String' },
-                features: [{ type: 'DOCUMENT_TEXT_DETECTION', maxResults: 1 }],
-              },
-            ],
-          }),
-        );
-        ocrServiceSpy.secureRecognize.and.throwError(
-          new Error('Feature quota/contingent exceeded'),
-        );
+          'if secureRecognize throws an error which contains contingent',
+        async () => {
+          component.isLoading = true;
+          imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto.and.returnValue(
+            Promise.resolve({
+              requests: [
+                {
+                  image: { content: 'compressedBase64String' },
+                  features: [
+                    { type: 'DOCUMENT_TEXT_DETECTION', maxResults: 1 },
+                  ],
+                },
+              ],
+            }),
+          );
+          ocrServiceSpy.secureRecognize.and.throwError(
+            new Error('Feature quota/contingent exceeded'),
+          );
 
-        await component.extractTextFromPhoto();
+          await component.extractTextFromPhoto();
 
-        expect(toastServiceSpy.showToast).toHaveBeenCalledWith(
-          'FEATURE.TOAST.CONTINGENT_EXCEEDED',
-          ToastAnchor.MainPage,
-        );
-        expect(toastServiceSpy.showToast).not.toHaveBeenCalledWith(
-          'FEATURE.TOAST.QUOTA_REDUCED',
-          ToastAnchor.MainPage,
-        );
-        expect(component.isLoading).toBeFalse();
-      });
+          expect(toastServiceSpy.showToast).toHaveBeenCalledWith(
+            'FEATURE.TOAST.CONTINGENT_EXCEEDED',
+            ToastAnchor.MainPage,
+          );
+          expect(toastServiceSpy.showToast).not.toHaveBeenCalledWith(
+            'FEATURE.TOAST.QUOTA_REDUCED',
+            ToastAnchor.MainPage,
+          );
+          expect(component.isLoading).toBeFalse();
+        },
+      );
 
-      const TEST_NAME_2 =
+      it(
         'should log error, show error toast and clear isLoading ' +
-        'if secureRecognize throws an error which does not contain contingent';
-      it(TEST_NAME_2, async () => {
-        component.isLoading = true;
-        const consoleErrorSpy = spyOn(console, 'error');
-        imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto.and.returnValue(
-          Promise.resolve({
-            requests: [
-              {
-                image: { content: 'compressedBase64String' },
-                features: [{ type: 'DOCUMENT_TEXT_DETECTION', maxResults: 1 }],
-              },
-            ],
-          }),
-        );
-        ocrServiceSpy.secureRecognize.and.throwError(
-          new Error('Feature execution failed'),
-        );
+          'if secureRecognize throws an error which does not contain contingent',
+        async () => {
+          component.isLoading = true;
+          const consoleErrorSpy = spyOn(console, 'error');
+          imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto.and.returnValue(
+            Promise.resolve({
+              requests: [
+                {
+                  image: { content: 'compressedBase64String' },
+                  features: [
+                    { type: 'DOCUMENT_TEXT_DETECTION', maxResults: 1 },
+                  ],
+                },
+              ],
+            }),
+          );
+          ocrServiceSpy.secureRecognize.and.throwError(
+            new Error('Feature execution failed'),
+          );
 
-        await component.extractTextFromPhoto();
+          await component.extractTextFromPhoto();
 
-        expect(consoleErrorSpy).toHaveBeenCalledWith(
-          'Feature error:',
-          new Error('Feature execution failed'),
-        );
-        expect(toastServiceSpy.showToast).toHaveBeenCalledWith(
-          'FEATURE.TOAST.ERROR_CALLING_FEATURE',
-          ToastAnchor.MainPage,
-        );
-        expect(toastServiceSpy.showToast).not.toHaveBeenCalledWith(
-          'FEATURE.TOAST.QUOTA_REDUCED',
-          ToastAnchor.MainPage,
-        );
-        expect(component.isLoading).toBeFalse();
-        (console.error as jasmine.Spy).calls.reset();
-      });
+          expect(consoleErrorSpy).toHaveBeenCalledWith(
+            'Feature error:',
+            new Error('Feature execution failed'),
+          );
+          expect(toastServiceSpy.showToast).toHaveBeenCalledWith(
+            'FEATURE.TOAST.ERROR_CALLING_FEATURE',
+            ToastAnchor.MainPage,
+          );
+          expect(toastServiceSpy.showToast).not.toHaveBeenCalledWith(
+            'FEATURE.TOAST.QUOTA_REDUCED',
+            ToastAnchor.MainPage,
+          );
+          expect(component.isLoading).toBeFalse();
+          (console.error as jasmine.Spy).calls.reset();
+        },
+      );
 
       it('should call secureRecognize with image if input is set', async () => {
         imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto.and.returnValue(
@@ -383,47 +389,50 @@ describe('FeatureComponent', () => {
         });
       });
 
-      const TEST_NAME_3 =
+      it(
         'should call storeAndDisplayFeatureResults, refresh statistics and show completion toast' +
-        ' if secureRecognize returns result';
-      it(TEST_NAME_3, async () => {
-        ocrServiceSpy.secureRecognize.and.returnValue(
-          Promise.resolve({
-            text: 'Extracted Text from Photo\nSuper Tool!',
-            featureType: 'text',
-          }),
-        );
-        component.selectedPhoto = { filepath: 'path/to/photo.jpeg' } as any;
-        imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto.and.returnValue(
-          Promise.resolve({
-            requests: [
-              {
-                image: { content: 'compressedBase64String' },
-                features: [{ type: 'DOCUMENT_TEXT_DETECTION', maxResults: 1 }],
-              },
-            ],
-          }),
-        );
-        const storeAndDisplayFeatureResultsSpy = spyOn(
-          component as any,
-          'storeAndDisplayFeatureResults',
-        ).and.returnValue(Promise.resolve());
+          ' if secureRecognize returns result',
+        async () => {
+          ocrServiceSpy.secureRecognize.and.returnValue(
+            Promise.resolve({
+              text: 'Extracted Text from Photo\nSuper Tool!',
+              featureType: 'text',
+            }),
+          );
+          component.selectedPhoto = { filepath: 'path/to/photo.jpeg' } as any;
+          imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto.and.returnValue(
+            Promise.resolve({
+              requests: [
+                {
+                  image: { content: 'compressedBase64String' },
+                  features: [
+                    { type: 'DOCUMENT_TEXT_DETECTION', maxResults: 1 },
+                  ],
+                },
+              ],
+            }),
+          );
+          const storeAndDisplayFeatureResultsSpy = spyOn(
+            component as any,
+            'storeAndDisplayFeatureResults',
+          ).and.returnValue(Promise.resolve());
 
-        await component.extractTextFromPhoto();
+          await component.extractTextFromPhoto();
 
-        expect(
-          imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto,
-        ).toHaveBeenCalled();
-        expect(ocrServiceSpy.secureRecognize).toHaveBeenCalled();
-        expect(storeAndDisplayFeatureResultsSpy).toHaveBeenCalled();
-        expect(
-          firestoreUtilsServiceSpy.requestStatisticsRefresh,
-        ).toHaveBeenCalled();
-        expect(toastServiceSpy.showToast).toHaveBeenCalledWith(
-          'FEATURE.TOAST.QUOTA_REDUCED',
-          ToastAnchor.MainPage,
-        );
-      });
+          expect(
+            imageCompressionServiceSpy.buildVisionOcrRequestFromPhoto,
+          ).toHaveBeenCalled();
+          expect(ocrServiceSpy.secureRecognize).toHaveBeenCalled();
+          expect(storeAndDisplayFeatureResultsSpy).toHaveBeenCalled();
+          expect(
+            firestoreUtilsServiceSpy.requestStatisticsRefresh,
+          ).toHaveBeenCalled();
+          expect(toastServiceSpy.showToast).toHaveBeenCalledWith(
+            'FEATURE.TOAST.QUOTA_REDUCED',
+            ToastAnchor.MainPage,
+          );
+        },
+      );
 
       it('should show toast if no photo is selected', async () => {
         component.selectedPhoto = undefined;
@@ -562,19 +571,20 @@ describe('FeatureComponent', () => {
         expect(component.isLoading).toBeFalse();
       });
 
-      const TEST_NAME_4 =
+      it(
         'should not update workflow step but clear isLoading indicator' +
-        ' if selecting a photo from gallery fails';
-      it(TEST_NAME_4, async () => {
-        component.workflowStep = WorkflowStep.SelectPhoto;
-        component.isLoading = true;
-        photoServiceSpy.selectPhoto.and.returnValue(Promise.resolve(false));
+          ' if selecting a photo from gallery fails',
+        async () => {
+          component.workflowStep = WorkflowStep.SelectPhoto;
+          component.isLoading = true;
+          photoServiceSpy.selectPhoto.and.returnValue(Promise.resolve(false));
 
-        await component.selectPhotoFromGallery();
+          await component.selectPhotoFromGallery();
 
-        expect(component.workflowStep).toBe(WorkflowStep.SelectPhoto);
-        expect(component.isLoading).toBeFalse();
-      });
+          expect(component.workflowStep).toBe(WorkflowStep.SelectPhoto);
+          expect(component.isLoading).toBeFalse();
+        },
+      );
 
       it('should call initFormControls when selecting a photo from gallery', async () => {
         component.isLoading = true;
@@ -643,22 +653,23 @@ describe('FeatureComponent', () => {
         expect(component.isLoading).toBeFalse();
       });
 
-      const TEST_NAME_5 =
+      it(
         'should not update workflow step, display a toast ' +
-        'and clear isLoading indicator if selecting a photo from storage fails';
-      it(TEST_NAME_5, async () => {
-        component.workflowStep = WorkflowStep.SelectPhoto;
-        component.isLoading = true;
-        photoStorageServiceSpy.getPhotosFromCache.and.returnValue(
-          Promise.reject(),
-        );
+          'and clear isLoading indicator if selecting a photo from storage fails',
+        async () => {
+          component.workflowStep = WorkflowStep.SelectPhoto;
+          component.isLoading = true;
+          photoStorageServiceSpy.getPhotosFromCache.and.returnValue(
+            Promise.reject(),
+          );
 
-        await component.selectPhotosFromStorage(new PointerEvent('click'));
+          await component.selectPhotosFromStorage(new PointerEvent('click'));
 
-        expect(component.workflowStep).toBe(WorkflowStep.SelectPhoto);
-        expect(component.isLoading).toBeFalse();
-        expect(toastServiceSpy.showToast).toHaveBeenCalled();
-      });
+          expect(component.workflowStep).toBe(WorkflowStep.SelectPhoto);
+          expect(component.isLoading).toBeFalse();
+          expect(toastServiceSpy.showToast).toHaveBeenCalled();
+        },
+      );
     });
 
     describe('addInfo', async () => {
@@ -666,7 +677,7 @@ describe('FeatureComponent', () => {
         const testCases = [
           {
             caseNo: 1,
-            modalInfo: { title: 'Some Title', },
+            modalInfo: { title: 'Some Title' },
             expectedPhotoInfo: {
               title: 'Some Title',
               description: '',
@@ -706,21 +717,19 @@ describe('FeatureComponent', () => {
           );
 
           const currentStep = component.workflowStep;
-          
+
           await component.addInfo();
 
           expect(savePhotoInfoSpy)
-          .withContext(`TestCase ${testCase.caseNo} - Photo Info`)
-          .toHaveBeenCalledWith(
-            component.selectedPhoto,
-            testCase.expectedPhotoInfo.title,
-            testCase.expectedPhotoInfo.description,
-          );
+            .withContext(`TestCase ${testCase.caseNo} - Photo Info`)
+            .toHaveBeenCalledWith(
+              component.selectedPhoto,
+              testCase.expectedPhotoInfo.title,
+              testCase.expectedPhotoInfo.description,
+            );
           expect(workflowServiceSpy.getNextWorkflowStep)
-          .withContext(`TestCase ${testCase.caseNo} - Workflow Step`)
-          .toHaveBeenCalledWith(
-            currentStep,
-          );
+            .withContext(`TestCase ${testCase.caseNo} - Workflow Step`)
+            .toHaveBeenCalledWith(currentStep);
         }
       });
 
