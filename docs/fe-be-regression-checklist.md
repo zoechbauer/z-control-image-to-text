@@ -1,6 +1,8 @@
-# FE/BE Regression Checklist (Setup + Translator)
+# FE/BE Regression Checklist (Ionic Setup + Translator)
 
-Use this checklist before each release to keep frontend/backend integration stable across the setup app and the legacy translator app.
+Use this checklist before each release to keep frontend/backend integration stable across the z&#8209;control Ionic Setup app and the z&#8209;control Translator app.
+
+This checklist can also serve as an example for other z&#8209;control frontend and backend integrations.
 
 ## 1) Build Health
 
@@ -46,7 +48,7 @@ Use this checklist before each release to keep frontend/backend integration stab
 
 ## 8) Deployment Safety
 
-- [ ] Deploy shared functions only from setup repository.
+- [ ] Deploy shared functions only from ionic-setup repository.
 - [ ] No unintended function deletions in deploy preview.
 - [ ] Correct deploy credentials are used (owner repo only).
 

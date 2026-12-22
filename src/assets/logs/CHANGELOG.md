@@ -16,6 +16,17 @@ This project uses a simplified major.minor versioning scheme:
 - Compress photos before saving to reduce storage usage.
 - Migrate camera usage to the new adapter service.
 
+## [2.11] – YYYY-MM-DD
+
+### 🔧 Internal
+
+- Updated Angular, Capacitor, Ionic, Karma, Jasmine, and ESLint dependencies.
+- Added `docs/npm-dependency-workflow.md` to document recommended npm dependency workflows, including install, ci, and update commands.
+- Added other relevant documentation from the z&#8209;control IONIC Setup app.
+- Improved `docs/README.md` by linking to every document listed in it.
+- Updated Kotlin compatibility to Java 21.
+- The suite now contains **837 specs with 99.7% statement coverage**.
+
 ## [1.9] – 2026-12-04
 
 ### 🚀 Improvements

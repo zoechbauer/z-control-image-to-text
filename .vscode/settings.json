@@ -5,7 +5,7 @@
   ],
   "files.eol": "\n",
   "sonarlint.connectedMode.project": {
-    "connectionId": "zoechbauer",
+    "connectionId": "z-control apps",
     "projectKey": "zoechbauer_z-control-image-to-text"
   }
 }

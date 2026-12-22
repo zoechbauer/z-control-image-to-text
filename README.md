@@ -8,7 +8,7 @@ Google Cloud Vision API usage is limited to 1,000 requests per month for free, s
 
 All data is stored locally on the user's device and is not transmitted to any servers. The app does not collect or store any personal data. We manage the quota for the Google Cloud Vision API usage, but we do not have access to any user data or images.
 
-This app was created with the **z-control IONIC Setup** app (https://github.com/zoechbauer/z-control-ionic-setup), which is a starter template and utility for building Ionic applications within the z-control ecosystem. It provides a structured foundation with built-in features like quota management, tab-based navigation, and comprehensive documentation to help developers quickly create and deploy their own Ionic apps.
+This app was created with the **z&#8209;control IONIC Setup** app (https://github.com/zoechbauer/z-control-ionic-setup), which is a starter template and utility for building Ionic applications within the z&#8209;control ecosystem. It provides a structured foundation with built-in features like quota management, tab-based navigation, and comprehensive documentation to help developers quickly create and deploy their own Ionic apps.
 
 ## Features
 
@@ -42,7 +42,7 @@ Download now for free and use it to create your own Ionic apps!
 - **Build Tool**: Angular CLI
 - **Icons**: Ionicons
 - **State Management**: RxJS (BehaviorSubject, Subject)
-- **Backend**: Firebase (Firestore, Cloud Functions, Hosting) managed by [z-control Backend Functions](https://github.com/zoechbauer/z-control-backend-functions) repository
+- **Backend**: Firebase (Firestore, Cloud Functions, Hosting) managed by [z&#8209;control Backend Functions](https://github.com/zoechbauer/z-control-backend-functions) repository
 - **Testing**: Karma + Jasmine (frontend), Vitest (backend)
 - **Deployment**: Capacitor (Android) for Frontend
 - **OCR Service**: Google Cloud Vision API for text recognition
@@ -130,7 +130,7 @@ cd android
 ## Documentation
 
 - [TODO List](docs/TODO-list-open-activities.md)
-- [Docs index](docs/README.md)
+- [Documentation index](docs/README.md)
 
 ## Tools
 
